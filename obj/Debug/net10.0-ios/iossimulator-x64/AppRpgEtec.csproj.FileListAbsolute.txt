@@ -326,3 +326,4 @@ D:\Miguel 3DS\PAM\RealOficial\AppRpgEtec\AppRpgEtec\obj\Debug\net10.0-ios\iossim
 D:\Miguel 3DS\PAM\RealOficial\AppRpgEtec\AppRpgEtec\obj\Debug\net10.0-ios\iossimulator-x64\ref\AppRpgEtec.dll
 D:\Miguel 3DS\PAM\RealOficial\AppRpgEtec\AppRpgEtec\obj\Debug\net10.0-ios\iossimulator-x64\resizetizer\r\Resources\martelo.jpg
 D:\Miguel 3DS\PAM\RealOficial\AppRpgEtec\AppRpgEtec\obj\Debug\net10.0-ios\iossimulator-x64\resizetizer\r\Resources\users.jpg
+D:\Miguel 3DS\PAM\RealOficial\AppRpgEtec\AppRpgEtec\obj\Debug\net10.0-ios\iossimulator-x64\AppRpgEtec.sourcelink.json

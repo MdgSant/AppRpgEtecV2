@@ -33,6 +33,9 @@ namespace AppRpgEtec.ViewModels.Usuarios
             DirecionarCadastroCommand = new Command(async () => await DirecionarParaCadastro());
         }
 
+        private CancellationTokenSource _cancelTokenSource;
+        private bool _isCheckingLocation;
+
         #region AtributosPropriedades
 
         public string login = string.Empty;
@@ -72,6 +75,22 @@ namespace AppRpgEtec.ViewModels.Usuarios
                 u.PasswordString = Senha;
 
                 Usuario uAutenticado = await uService.PostAutenticarUsuarioAsync(u);
+
+                #region Coleta de Geolocalização
+                _isCheckingLocation = true;
+                _cancelTokenSource = new CancellationTokenSource();
+                GeolocationRequest request = new GeolocationRequest(GeolocationAccuracy.Medium, TimeSpan.FromSeconds(10));
+                Location location = await Geolocation.Default.GetLocationAsync(request, _cancelTokenSource.Token);
+
+                Usuario uLoc = new Usuario();
+                uLoc.Id = uAutenticado.Id;
+                uLoc.Latitude = location.Latitude; 
+                uLoc.Longitude = location.Longitude;
+
+                UsuarioService uServiceloc = new UsuarioService(uAutenticado.Token);
+                await uServiceloc.PutAtualizarLocalizacaoAsync(uLoc);
+                //Fim da coleta da Geolocalização em tempo real '-'
+                #endregion
 
                 if (!string.IsNullOrEmpty(uAutenticado.Token))
                 {

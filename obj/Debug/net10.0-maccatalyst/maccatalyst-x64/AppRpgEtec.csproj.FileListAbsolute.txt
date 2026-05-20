@@ -315,3 +315,4 @@ D:\Miguel 3DS\PAM\RealOficial\AppRpgEtec\AppRpgEtec\obj\Debug\net10.0-maccatalys
 D:\Miguel 3DS\PAM\RealOficial\AppRpgEtec\AppRpgEtec\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\ref\AppRpgEtec.dll
 D:\Miguel 3DS\PAM\RealOficial\AppRpgEtec\AppRpgEtec\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\resizetizer\r\Resources\martelo.jpg
 D:\Miguel 3DS\PAM\RealOficial\AppRpgEtec\AppRpgEtec\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\resizetizer\r\Resources\users.jpg
+D:\Miguel 3DS\PAM\RealOficial\AppRpgEtec\AppRpgEtec\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\AppRpgEtec.sourcelink.json

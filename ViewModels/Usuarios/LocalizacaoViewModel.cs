@@ -1,8 +1,10 @@
-﻿using Android.OS;
+﻿using AppRpgEtec.Models;
+using AppRpgEtec.Services.Usuarios;
 using Microsoft.Maui.Controls.Maps;
 using Microsoft.Maui.Maps;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 using Map = Microsoft.Maui.Controls.Maps.Map;
 
@@ -10,6 +12,13 @@ namespace AppRpgEtec.ViewModels.Usuarios
 {
     public class LocalizacaoViewModel : BaseViewModel
     {
+        private UsuarioService uService;
+        public LocalizacaoViewModel()
+        {
+            string token = Preferences.Get("UsuarioToken", string.Empty);
+            uService = new UsuarioService(token);
+        }
+
         private Map meuMapa;
         public Map MeuMapa
         {
@@ -45,6 +54,42 @@ namespace AppRpgEtec.ViewModels.Usuarios
             catch  (Exception ex)
             {
                 await Application.Current.MainPage.DisplayAlert("Erro", ex.Message,"Ok");
+            }
+        }
+
+        public async void ExibirUsuariosNoMapa()
+        {
+            try
+            {
+                ObservableCollection<Usuario> ocUsuarios = await uService.GetUsuariosAsync();
+                List<Usuario> listaUsuarios = new List<Usuario>(ocUsuarios);
+                Map map = new Map();
+
+                foreach (Usuario u in listaUsuarios)
+                {
+                    if (u.Latitude != null && u.Longitude != null)
+                    {
+                        double latitude = (double)u.Latitude;
+                        double logitude = (double)u.Longitude;
+                        Location location = new Location(latitude, logitude);
+
+                        Pin pinAtual = new Pin()
+                        {
+                            Type = PinType.Place,
+                            Label = u.Username,
+                            Address = $"E-mail: {u.Email}",
+                            Location = location
+                        };
+
+                        map.Pins.Add(pinAtual);
+                    }
+                }
+
+                MeuMapa = map;
+            }
+            catch (Exception ex)
+            {
+                await Application.Current.MainPage.DisplayAlert("Erro", ex.Message, "OK");
             }
         }
     }
